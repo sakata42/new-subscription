@@ -1,0 +1,89 @@
+{
+    "tag":  "v1.0.0",
+    "url":  "https://github.com/sakata42/new-subscription/releases/download/v1.0.0/",
+    "page":  {
+                 "name":  "wasmdroid-page.zip",
+                 "size":  15063418,
+                 "sha256":  "07a821af413f8ee8c6c5e77ab59997aee997cf921d7ca08ea287f84979b87ad9"
+             },
+    "image":  {
+                  "name":  "android-25b3694716302df8.erofs",
+                  "size":  983195648,
+                  "sha256":  "25b3694716302df89192b2b07dece3faf82a100e4ef8aae6566af6a4d2309847",
+                  "key":  "distros/android-25b3694716302df8.erofs"
+              },
+    "phones":  [
+                   {
+                       "id":  "1080-4",
+                       "label":  "1080, 4 CPUs",
+                       "files":  [
+                                     {
+                                         "name":  "set-1080-4cpus-home.kwsnap.gz",
+                                         "size":  276960414,
+                                         "sha256":  "f1f74542b830afa1a825a3a49c6dcbf9cc06d6352888504753f2b1b574fda387",
+                                         "key":  "lineage/v6/1080/light/home.kwsnap.gz"
+                                     },
+                                     {
+                                         "name":  "set-1080-4cpus-data.kwsparse.gz",
+                                         "size":  6388392,
+                                         "sha256":  "ce8d048b5f0c2f5935ae2bc678418a30a7f8f2cd8418d1ffd6a0937c14b9f83f",
+                                         "key":  "lineage/v6/1080/light/data.kwsparse.gz"
+                                     }
+                                 ]
+                   },
+                   {
+                       "id":  "1080-8",
+                       "label":  "1080, 8 CPUs",
+                       "files":  [
+                                     {
+                                         "name":  "set-1080-8cpus-home.kwsnap.gz",
+                                         "size":  292442655,
+                                         "sha256":  "dcd74a066264f91d79fea85b61b8146a2863d19ea3e0fbac7cee0bf8e3a325f0",
+                                         "key":  "lineage/v6/1080/light-8/home.kwsnap.gz"
+                                     },
+                                     {
+                                         "name":  "set-1080-8cpus-data.kwsparse.gz",
+                                         "size":  6520172,
+                                         "sha256":  "06183d257cca7df524105eda36b74447dee0c4fe51e6cc1af076fcf001de94d9",
+                                         "key":  "lineage/v6/1080/light-8/data.kwsparse.gz"
+                                     }
+                                 ]
+                   },
+                   {
+                       "id":  "1440-4",
+                       "label":  "1440, 4 CPUs",
+                       "files":  [
+                                     {
+                                         "name":  "set-1440-4cpus-home.kwsnap.gz",
+                                         "size":  263815941,
+                                         "sha256":  "f3f04bd6ef1d9f710666dff11958c15ad09343cac5464167407ac14444a4130e",
+                                         "key":  "lineage/v6/1440/light/home.kwsnap.gz"
+                                     },
+                                     {
+                                         "name":  "set-1440-4cpus-data.kwsparse.gz",
+                                         "size":  6854511,
+                                         "sha256":  "33a281d8a633e955e0f0d1e75e063cdfffca5e402840fd21dc27fd6c3e65643a",
+                                         "key":  "lineage/v6/1440/light/data.kwsparse.gz"
+                                     }
+                                 ]
+                   },
+                   {
+                       "id":  "1440-8",
+                       "label":  "1440, 8 CPUs",
+                       "files":  [
+                                     {
+                                         "name":  "set-1440-8cpus-home.kwsnap.gz",
+                                         "size":  270828237,
+                                         "sha256":  "1e8b774890e34ec8bae4151495a6006b882c9fb8d19a3c4b8939d18311b0ab97",
+                                         "key":  "lineage/v6/1440/light-8/home.kwsnap.gz"
+                                     },
+                                     {
+                                         "name":  "set-1440-8cpus-data.kwsparse.gz",
+                                         "size":  6812938,
+                                         "sha256":  "012bfe7565cc9406607328b30f480997230463fbf9ce8cbd2220eb20323ae7b8",
+                                         "key":  "lineage/v6/1440/light-8/data.kwsparse.gz"
+                                     }
+                                 ]
+                   }
+               ]
+}
