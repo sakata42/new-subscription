@@ -29,10 +29,12 @@ import { Room, STALL_MS } from "../worker/share-room.mjs";
 import { fileBucket } from "../worker/file-bucket.mjs";
 import { acceptWisp } from "./wisp.mjs";
 
+const MAX_RELAY_CLIENTS = 40;
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const R = path.dirname(HERE);
 const V = process.env.V_DIR ? path.resolve(process.env.V_DIR) : path.join(R, "unkernel");
 let wsServer = null;
+let activeRelayClients = 0;
 const acceptWebSocket = async () => (wsServer ??= await import(pathToFileURL(path.join(V, "test/ws-server.ts")).href)).acceptWebSocket;
 const ISOLATION = {
 	"cross-origin-opener-policy": "same-origin",
@@ -426,9 +428,13 @@ export function serveLocal({ site, sets, image, port = 8497, bucket, relayLog } 
 		};
 		if (req.url !== "/wisp/") return refuse("404 Not Found", "not /wisp/");
 		if (stopped()) return refuse("429 Too Many Requests", "stopped");
+		if (activeRelayClients >= MAX_RELAY_CLIENTS) return refuse("429 Too Many Requests", "relay capacity reached");
 		// The page's own origin, on this server's own host name (no other page, no rebound name).
 const origin = (() => { try { return new URL(req.headers.origin); } catch { return null; } })();
 if (!origin || origin.host !== req.headers.host || !["https:", "http:"].includes(origin.protocol)) return refuse("403 Forbidden", "origin/host mismatch");
+		activeRelayClients++;
+		let counted = true;
+		socket.once("close", () => { if (counted) { counted = false; activeRelayClients--; } });
 		acceptWisp(req, socket, head, { log: relayLog });
 	});
 
