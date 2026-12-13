@@ -10,6 +10,7 @@ import { isPublicAddress, publicLookup } from "./public-address.mjs";
 
 const WS_GUID = "258EAFA5-E914-47DA-95CA-C5AB0DC85B11";
 const MAX_MESSAGE = 1 << 20;
+const MAX_STREAMS = 32; // bound outbound sockets per relay client
 const CREDIT = 128;
 // Close reasons.
 const VOLUNTARY = 0x02, NETWORK_ERROR = 0x03, INVALID = 0x41, UNREACHABLE = 0x42, TIMEOUT = 0x43, REFUSED = 0x44, BLOCKED = 0x48;
@@ -145,6 +146,10 @@ export function acceptWisp(req, socket, head, opts = {}) {
 	const connect = (id, m) => {
 		const type = m[5], port = m.readUInt16LE(6), host = m.subarray(8).toString("utf8");
 		const where = net.isIPv6(host) ? `[${host}]:${port}` : `${host}:${port}`;
+		if (streams.size >= MAX_STREAMS) {
+			log("REFUSED " + where + ": per-client stream limit");
+			return ws.send(packet(0x04, id, [REFUSED]));
+		}
 		if (type !== 0x01 || port === 0 || !host || host.length > 255 || streams.has(id) || id === 0) {
 			log(`REFUSED ${where}: ${type !== 0x01 ? "not a TCP stream" : "invalid stream"}`);
 			return ws.send(packet(0x04, id, [INVALID]));
